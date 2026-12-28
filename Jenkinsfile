@@ -42,7 +42,7 @@ pipeline {
         stage('SonarQube Backend') {
             steps {
                 dir('backend') {
-                    withSonarQubeEnv('sonarqube') {
+                    withSonarQubeEnv('SonarQube') {
                         sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=gestionprojet-backend'
                     }
                 }
@@ -56,8 +56,8 @@ pipeline {
         stage('SonarQube Frontend') {
             steps {
                 dir('frontend') {
-                    withSonarQubeEnv('sonarqube') {
-                        sh "${tool 'sonar-scanner'}/bin/sonar-scanner"
+                    withSonarQubeEnv('SonarQube') {
+                        sh "${tool 'sonarqube'}/bin/sonar-scanner"
                     }
                 }
             }
