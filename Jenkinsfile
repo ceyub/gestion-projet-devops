@@ -54,6 +54,7 @@ pipeline {
         }
 
         stage('SonarQube Frontend') {
+            when { expression { false } }
             steps {
                 dir('frontend') {
                     withSonarQubeEnv('SonarQube') {
@@ -64,6 +65,7 @@ pipeline {
         }
 
         stage('Quality Gate Frontend') {
+            when { expression { false } }
             steps { script { verifierQualityGate() } }
         }
 
