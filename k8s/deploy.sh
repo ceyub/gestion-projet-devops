@@ -11,7 +11,7 @@ for f in namespace mysql-secret app-config mysql-pvc mysql-deployment mysql-serv
   sed -e "s|DOCKERHUB_USER|$USER_HUB|g" -e "s|IMAGE_TAG|$TAG|g" "$DIR/$f.yaml" | kubectl apply -f -
 done
 
-kubectl -n devops rollout status deployment/mysql    --timeout=300s
-kubectl -n devops rollout status deployment/backend  --timeout=360s
-kubectl -n devops rollout status deployment/frontend --timeout=180s
-kubectl -n devops get pods,svc
+kubectl -n gestion rollout status deployment/mysql    --timeout=300s
+kubectl -n gestion rollout status deployment/backend  --timeout=360s
+kubectl -n gestion rollout status deployment/frontend --timeout=180s
+kubectl -n gestion get pods,svc

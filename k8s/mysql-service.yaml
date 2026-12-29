@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mysql-service
-  namespace: devops
+  namespace: gestion
 spec:
   selector: { app: mysql }
   ports:
